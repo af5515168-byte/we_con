@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Edit your We Connect developer profile.">
+  <title>Developer Profile | We Connect</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">WC</span>We Connect</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li>
+        <li><a href="how-it-works.html">How it works</a></li><li><a href="community.html">Community</a></li>
+        <li><a class="active" href="developers.html">Developers</a></li>
+      </ul>
+      <div class="nav-actions"><a class="button button-primary" href="index.html#join">Join now</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">☰</button></div>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero"><div class="container"><div class="eyebrow">Developer space</div><h1>Create your developer profile</h1><p>Upload a profile picture and add the information your collaborators should know.</p></div></section>
+    <section class="section"><div class="container profile-layout">
+      <form class="profile-form" id="profileForm">
+        <div class="field"><label for="profileImage">Profile picture</label><input id="profileImage" type="file" accept="image/*"></div>
+        <div class="field"><label for="profileName">Full name</label><input id="profileName" type="text" maxlength="60" placeholder="Enter your name" required></div>
+        <div class="field"><label for="profileRole">Role or specialty</label><input id="profileRole" type="text" maxlength="80" placeholder="Example: Junior Front-End Developer"></div>
+        <div class="field"><label for="profileLocation">Location</label><input id="profileLocation" type="text" maxlength="80" placeholder="City, Country"></div>
+        <div class="field"><label for="profileBio">About you</label><textarea id="profileBio" maxlength="300" placeholder="Tell collaborators about yourself, your skills, and what you are learning."></textarea></div>
+        <button class="button button-primary" type="submit">Save profile</button>
+      </form>
+      <article class="profile-preview-card" aria-label="Developer profile preview">
+        <div class="profile-cover"></div>
+        <div class="profile-preview-body">
+          <img id="profilePreview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112'%3E%3Crect width='112' height='112' fill='%23d9e2ec'/%3E%3Ctext x='56' y='64' text-anchor='middle' fill='%23627d98' font-family='Arial' font-size='22'%3EPhoto%3C/text%3E%3C/svg%3E" alt="Developer profile preview">
+          <h2 id="previewName">Your name</h2>
+          <div class="profile-role" id="previewRole">Developer</div>
+          <span class="profile-location" id="previewLocation">Location</span>
+          <p id="previewBio">Share a short introduction about yourself.</p>
+        </div>
+      </article>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner container"><a class="brand" href="index.html">We Connect</a><div class="footer-links"><a href="community.html">Community</a><a href="developers.html">Developers</a></div></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>
