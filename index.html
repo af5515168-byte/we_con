@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="We Connect helps people build meaningful professional and personal communities.">
+  <title>We Connect | Communities that move you forward</title>
+  <style>
+    :root {
+      --navy: #102a43;
+      --blue: #3157d5;
+      --blue-dark: #2444ad;
+      --blue-soft: #eef2ff;
+      --sky: #eaf6ff;
+      --white: #ffffff;
+      --text: #243b53;
+      --muted: #627d98;
+      --border: #d9e2ec;
+      --success: #16866f;
+      --shadow: 0 18px 50px rgba(16, 42, 67, 0.12);
+      --radius-lg: 24px;
+      --radius-md: 14px;
+      --radius-sm: 9px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid transparent;
+      transition: box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .site-header.scrolled {
+      border-color: var(--border);
+      box-shadow: 0 8px 28px rgba(16, 42, 67, 0.07);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(49, 87, 213, 0.24);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #486581;
+      font-size: 0.94rem;
+      font-weight: 700;
+      transition: color 160ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--blue);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 11px 18px;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 10px 24px rgba(49, 87, 213, 0.22);
+    }
+
+    .button-primary:hover {
+      background: var(--blue-dark);
+      box-shadow: 0 14px 28px rgba(49, 87, 213, 0.28);
+    }
+
+    .button-secondary {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .button-secondary:hover {
+      border-color: #bcccdc;
+      box-shadow: 0 8px 20px rgba(16, 42, 67, 0.08);
+    }
+
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .hero {
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(49, 87, 213, 0.12), transparent 22%),
+        linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+    }
+
+    .hero-grid {
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: 1fr 0.92fr;
+      align-items: center;
+      gap: 58px;
+      padding-block: 70px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    h1 {
+      max-width: 660px;
+      color: var(--navy);
+      font-size: clamp(3rem, 6vw, 5.15rem);
+      line-height: 0.99;
+      letter-spacing: -0.055em;
+    }
+
+    h1 span {
+      color: var(--blue);
+    }
+
+    .hero-copy {
+      max-width: 590px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .trust-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .avatar-stack {
+      display: flex;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      margin-left: -7px;
+      border: 3px solid var(--white);
+      border-radius: 50%;
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 900;
+    }
+
+    .avatar:first-child {
+      margin-left: 0;
+    }
+
+    .avatar-a { background: #3157d5; }
+    .avatar-b { background: #2c7da0; }
+    .avatar-c { background: #e58c5f; }
+    .avatar-d { background: #16866f; }
+
+    .hero-visual {
+      position: relative;
+      min-height: 470px;
+    }
+
+    .community-card {
+      position: absolute;
+      inset: 20px 18px 20px 32px;
+      overflow: hidden;
+      border: 1px solid rgba(188, 204, 220, 0.8);
+      border-radius: 28px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .community-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .community-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .community-icon {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #27ae60;
+      box-shadow: 0 0 0 4px #e7f7ed;
+    }
+
+    .community-body {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      min-height: 380px;
+    }
+
+    .rail {
+      padding: 15px 0;
+      border-right: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .rail-item {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      margin: 7px auto;
+      border-radius: 12px;
+      color: #829ab1;
+      background: transparent;
+    }
+
+    .rail-item.active {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .feed {
+      padding: 18px;
+      background: linear-gradient(145deg, #ffffff 60%, #f7faff);
+    }
+
+    .feed-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .post {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--white);
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .post-author .avatar {
+      width: 28px;
+      height: 28px;
+      border: 0;
+      margin: 0;
+    }
+
+    .post p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .post-meta {
+      display: flex;
+      gap: 14px;
+      margin-top: 9px;
+      color: #829ab1;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .floating-card {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 12px 34px rgba(16, 42, 67, 0.14);
+      padding: 11px 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .floating-card strong {
+      display: block;
+      color: var(--navy);
+    }
+
+    .floating-card span {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .floating-top {
+      top: 0;
+      right: 0;
+    }
+
+    .floating-bottom {
+      bottom: 0;
+      left: 0;
+    }
+
+    .floating-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #e7f7ed;
+      color: var(--success);
+    }
+
+    .section {
+      padding-block: 96px;
+    }
+
+    .section-heading {
+      max-width: 670px;
+      margin: 0 auto 44px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    .section-heading p {
+      margin-top: 14px;
+      color: var(--muted);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      background: var(--white);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: #bdc9d6;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      border-radius: 13px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .feature-card h3 {
+      color: var(--navy);
+      font-size: 1.12rem;
+    }
+
+    .feature-card p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .how-section {
+      background: #f7faff;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .step {
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 22px;
+      left: 64px;
+      width: calc(100% - 64px);
+      border-top: 1px dashed #bcccdc;
+    }
+
+    .step-number {
+      position: relative;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 7px solid #f7faff;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin-top: 18px;
+      color: var(--navy);
+    }
+
+    .step p {
+      max-width: 300px;
+      margin-top: 8px;
+      color: var(--muted);
+    }
+
+    .cta-section {
+      padding-block: 70px;
+    }
+
+    .cta-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 30px;
+      border-radius: var(--radius-lg);
+      padding: 44px 48px;
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .cta-card h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+    }
+
+    .cta-card p {
+      margin-top: 8px;
+      color: #bcccdc;
+    }
+
+    .signup-form {
+      display: flex;
+      width: 430px;
+      max-width: 100%;
+      padding: 6px;
+      border-radius: 12px;
+      background: var(--white);
+    }
+
+    .signup-form input {
+      min-width: 0;
+      flex: 1;
+      border: 0;
+      outline: 0;
+      padding: 10px 12px;
+      color: var(--navy);
+      background: transparent;
+    }
+
+    .signup-form input::placeholder {
+      color: #9fb3c8;
+    }
+
+    .signup-form .button {
+      min-height: 42px;
+      flex: none;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 28px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      max-width: calc(100% - 40px);
+      border-radius: 12px;
+      padding: 14px 18px;
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(49, 87, 213, 0.28);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        position: fixed;
+        inset: 76px 0 auto;
+        display: grid;
+        gap: 0;
+        border-bottom: 1px solid var(--border);
+        background: var(--white);
+        box-shadow: 0 18px 30px rgba(16, 42, 67, 0.08);
+        padding: 12px 20px 20px;
+        opacity: 0;
+        transform: translateY(-12px);
+        pointer-events: none;
+        transition: opacity 180ms ease, transform 180ms ease;
+      }
+
+      .nav-links.open {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 12px 8px;
+      }
+
+      .nav-actions .button-secondary {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-block: 58px;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .eyebrow,
+      .hero-actions,
+      .trust-row {
+        justify-content: center;
+      }
+
+      .hero-copy {
+        margin-inline: auto;
+      }
+
+      .hero-visual {
+        width: min(560px, 100%);
+        margin-inline: auto;
+      }
+
+      .feature-grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-grid {
+        max-width: 620px;
+        margin-inline: auto;
+      }
+
+      .step {
+        max-width: 620px;
+      }
+
+      .step:not(:last-child)::after {
+        display: none;
+      }
+
+      .cta-card {
+        grid-template-columns: 1fr;
+      }
+
+      .signup-form {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .nav {
+        min-height: 68px;
+      }
+
+      .nav-links {
+        inset-block-start: 68px;
+      }
+
+      .nav-actions .button-primary {
+        display: none;
+      }
+
+      .hero-grid {
+        min-height: auto;
+        padding-block: 46px 54px;
+      }
+
+      h1 {
+        font-size: clamp(2.55rem, 15vw, 4rem);
+      }
+
+      .hero-copy {
+        font-size: 1rem;
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+
+      .hero-visual {
+        min-height: 390px;
+      }
+
+      .community-card {
+        inset: 14px 4px;
+      }
+
+      .community-body {
+        grid-template-columns: 58px 1fr;
+      }
+
+      .rail-item {
+        width: 38px;
+        height: 38px;
+      }
+
+      .floating-top {
+        top: -4px;
+      }
+
+      .floating-bottom {
+        bottom: -4px;
+      }
+
+      .section {
+        padding-block: 68px;
+      }
+
+      .feature-card {
+        padding: 24px;
+      }
+
+      .cta-section {
+        padding-block: 48px;
+      }
+
+      .cta-card {
+        padding: 32px 22px;
+      }
+
+      .signup-form {
+        display: grid;
+        gap: 6px;
+        background: transparent;
+      }
+
+      .signup-form input {
+        min-height: 48px;
+        border-radius: 9px;
+        background: var(--white);
+      }
+
+      .signup-form .button {
+        width: 100%;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="We Connect home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="2"/>
+            <circle cx="16" cy="16" r="3" stroke="currentColor" stroke-width="2"/>
+            <path d="M10.5 9.5L13.5 14.5M6 19c0-2.2 1.8-4 4-4M14 9c2.2 0 4-1.8 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        We Connect
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features">Why We Connect</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#community">Community</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="button button-secondary" href="#join">Sign in</a>
+        <a class="button button-primary" href="#join">Join now</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">
+          <svg id="menuIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-grid container">
+        <div class="hero-content">
+          <div class="eyebrow">Connection starts here</div>
+          <h1>Find your people. <span>Grow together.</span></h1>
+          <p class="hero-copy">Create a space where ideas become relationships, collaboration feels natural, and every member has the opportunity to thrive.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#join">
+              Start connecting
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="button button-secondary" href="#how-it-works">See how it works</a>
+          </div>
+          <div class="trust-row">
+            <div class="avatar-stack" aria-hidden="true">
+              <span class="avatar avatar-a">AM</span>
+              <span class="avatar avatar-b">JK</span>
+              <span class="avatar avatar-c">SL</span>
+              <span class="avatar avatar-d">TO</span>
+            </div>
+            <span>Trusted by 2,000+ community members</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Community platform preview">
+          <div class="floating-card floating-top">
+            <span class="floating-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20 11.5a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M7.5 11.5l3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div><strong>Community goal</strong><span>84% completed</span></div>
+          </div>
+
+          <div class="community-card">
+            <div class="community-header">
+              <div class="community-title">
+                <span class="community-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                Creative Network
+              </div>
+              <span class="status-dot" aria-label="Community is active"></span>
+            </div>
+            <div class="community-body">
+              <aside class="rail" aria-label="Community navigation preview">
+                <div class="rail-item active">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="rail-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="rail-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+              </aside>
+              <div class="feed">
+                <div class="feed-head"><span>Community feed</span><span aria-hidden="true">•••</span></div>
+                <article class="post">
+                  <div class="post-author"><span class="avatar avatar-a">AM</span> Amina M.</div>
+                  <p>Excited to share the first community project. Who would like to collaborate?</p>
+                  <div class="post-meta"><span>♥ 24</span><span>◯ 8 replies</span></div>
+                </article>
+                <article class="post">
+                  <div class="post-author"><span class="avatar avatar-b">JK</span> Jordan K.</div>
+                  <p>Join our design meetup this Friday. Everyone is welcome!</p>
+                  <div class="post-meta"><span>♥ 18</span><span>◯ 5 replies</span></div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-card floating-bottom">
+            <span class="floating-icon" style="background:#eef2ff;color:#3157d5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6M22 11h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div><strong>12 new connections</strong><span>Made this week</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Built for belonging</div>
+          <h2>Everything you need to connect with purpose</h2>
+          <p>Bring people together through thoughtful tools that make communication and collaboration simple.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Grow your network</h3>
+            <p>Discover people with shared interests, goals, and skills that complement your own.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Start meaningful conversations</h3>
+            <p>Share ideas, ask questions, and keep every discussion organized in one welcoming place.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" stroke="currentColor" stroke-width="2"/><path d="m8 12 2.5 2.5L16.5 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Make progress together</h3>
+            <p>Turn group energy into clear outcomes with shared goals, projects, and events.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Simple by design</div>
+          <h2>From introduction to impact</h2>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-number">1</div>
+            <h3>Create your space</h3>
+            <p>Set up a profile and tell the community what you are passionate about.</p>
+          </article>
+          <article class="step">
+            <div class="step-number">2</div>
+            <h3>Discover your people</h3>
+            <p>Explore communities and find members who share your interests or goals.</p>
+          </article>
+          <article class="step">
+            <div class="step-number">3</div>
+            <h3>Build and collaborate</h3>
+            <p>Start conversations, organize projects, and create something meaningful together.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="community">
+      <div class="container">
+        <div class="cta-card" id="join">
+          <div>
+            <h2>Ready to find your community?</h2>
+            <p>Join We Connect and start building relationships that matter.</p>
+          </div>
+          <form class="signup-form" id="signupForm" novalidate>
+            <label class="sr-only" for="email" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Email address</label>
+            <input id="email" name="email" type="email" placeholder="Enter your email" autocomplete="email" required>
+            <button class="button button-primary" type="submit">Join now</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="2"/>
+            <circle cx="16" cy="16" r="3" stroke="currentColor" stroke-width="2"/>
+            <path d="M10.5 9.5L13.5 14.5M6 19c0-2.2 1.8-4 4-4M14 9c2.2 0 4-1.8 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        We Connect
+      </a>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#join">Join</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const header = document.querySelector(".site-header");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const signupForm = document.getElementById("signupForm");
+    const emailInput = document.getElementById("email");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(message) {
+      window.clearTimeout(toastTimer);
+      toast.textContent = message;
+      toast.classList.add("show");
+      toastTimer = window.setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3500);
+    }
+
+    function closeMenu() {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+      document.body.classList.remove("menu-open");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      document.body.classList.toggle("menu-open", isOpen);
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900) {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 10);
+    }, { passive: true });
+
+    signupForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = emailInput.value.trim();
+
+      if (!email) {
+        showToast("Please enter your email address.");
+        emailInput.focus();
+        return;
+      }
+
+      if (!emailInput.validity.valid) {
+        showToast("Please enter a valid email address.");
+        emailInput.focus();
+        return;
+      }
+
+      showToast("Welcome to We Connect! We’ll be in touch soon.");
+      signupForm.reset();
+    });
+
+    const observedSections = document.querySelectorAll("main section[id]");
+    const navigationLinks = navLinks.querySelectorAll("a");
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navigationLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+        });
+      });
+    }, { rootMargin: "-35% 0px -55%", threshold: 0 });
+
+    observedSections.forEach((section) => sectionObserver.observe(section));
+  </script>
+</body>
+</html>
